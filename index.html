@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Інтерактивний тест для 5 класу: Емоції, саморегуляція та позитивне мислення</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Sticker style tokens */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #efe6fb;
+      --tertiary: #0096cc;
+      --tertiary-container: #e0f4fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-4-container: #fff2e2;
+      --data-context: #c8b8d0;
+
+      --font-headline: 'Nunito', 'DM Sans', sans-serif;
+      --font-body: 'Nunito', 'DM Sans', sans-serif;
+      --font-label: 'Nunito', 'DM Sans', sans-serif;
+
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      --shadow-pink: 0 4px 16px rgb(224 64 160 / 0.2);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.32);
+      --shadow-grape: 0 4px 16px rgb(124 82 170 / 0.2);
+      --shadow-grape-deep: 0 10px 26px rgb(124 82 170 / 0.3);
+      --shadow-sky: 0 4px 16px rgb(0 150 204 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Shared foundation tokens */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --focus: #c2207f;
+
+      /* Type scale for Focused Tool */
+      --display-size: clamp(1.85rem, 1.4rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.0625rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 920px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero section */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-secondary {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .badge-sky {
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      max-width: 60ch;
+      font-size: var(--body-size);
+    }
+
+    .hero-sticker-art {
+      width: 128px;
+      height: 128px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-sky);
+    }
+
+    /* Student Name Input Card */
+    .name-field-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 540px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .required-mark {
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 700;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+
+    .pill-input::placeholder {
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 4px var(--primary-container);
+    }
+
+    .pill-input.is-error {
+      border-color: var(--error);
+      background: var(--error-container);
+    }
+
+    .inline-hint {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .inline-hint.is-error {
+      color: var(--error);
+    }
+
+    /* Progress Tracker Card */
+    .progress-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .progress-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .progress-counter {
+      font-family: var(--font-label);
+      font-weight: 800;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .q-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .q-dot {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 800;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .q-dot:hover {
+      transform: var(--pop-scale);
+      border-color: var(--secondary);
+    }
+
+    .q-dot.answered {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .q-dot.correct {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .q-dot.wrong {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Questions list */
+    .questions-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+
+    .question-card:nth-child(3n+2) {
+      box-shadow: var(--shadow-sky);
+    }
+
+    .question-card:nth-child(3n+3) {
+      box-shadow: var(--shadow-grape);
+    }
+
+    .question-card.needs-attention {
+      box-shadow: 0 0 0 3px var(--error), var(--shadow-pink);
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .q-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .q-number-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 800;
+      font-size: var(--label-size);
+    }
+
+    .q-tag.tag-emotion {
+      border-color: var(--primary);
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+
+    .q-tag.tag-selfreg {
+      border-color: var(--secondary);
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .q-source-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .q-prompt-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .q-sticker-icon {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .q-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .q-quote {
+      margin: 0;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-style: italic;
+      border-left: 5px solid var(--secondary);
+    }
+
+    /* Options grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      border-color: var(--secondary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      color: var(--on-surface);
+      font-weight: 900;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Graded states */
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-positive);
+    }
+
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-status-icon {
+      margin-left: auto;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Explanation block shown after check */
+    .q-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      display: none;
+      gap: var(--space-xs);
+    }
+
+    .q-feedback.visible {
+      display: grid;
+    }
+
+    .q-feedback.ok {
+      background: var(--positive-container);
+      color: var(--on-surface);
+    }
+
+    .q-feedback.bad {
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+
+    .q-feedback-title {
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .q-feedback.ok .q-feedback-title {
+      color: var(--positive);
+    }
+
+    .q-feedback.bad .q-feedback-title {
+      color: var(--warning);
+    }
+
+    /* Actions Card */
+    .actions-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-xl);
+      border-radius: var(--rounded-full);
+      border: none;
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      transform: var(--pop-scale);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .btn-primary:hover {
+      box-shadow: var(--shadow-pink-deep);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-secondary:hover {
+      box-shadow: var(--shadow-grape-deep);
+    }
+
+    .btn-quiet {
+      background: var(--surface-container);
+      color: var(--primary);
+      border: 2px solid var(--outline-variant);
+    }
+
+    .submit-alert {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--error-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      gap: var(--space-sm);
+    }
+
+    .submit-alert.visible {
+      display: grid;
+    }
+
+    .missing-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .missing-chip {
+      min-height: 34px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--error);
+      background: var(--surface-container-low);
+      color: var(--error);
+      font-weight: 800;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    /* Results Card */
+    .results-card {
+      display: none;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .results-card.visible {
+      display: grid;
+      animation: popIn var(--dur-long) var(--ease-bounce) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .results-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .grade-medal {
+      width: 136px;
+      height: 136px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-sm);
+    }
+
+    .grade-number {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2.75rem;
+      line-height: 1;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grade-scale-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .results-student {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .results-headline {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .results-message {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .metric-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .metric-label {
+      font-size: var(--label-size);
+      font-weight: 800;
+      color: var(--on-surface-variant);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 1.65rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .metric-value.accent-pink { color: var(--primary); }
+    .metric-value.accent-grape { color: var(--secondary); }
+
+    /* Topic Lollipop Bars */
+    .topics-breakdown {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+
+    .topics-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .topic-bar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .topic-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .topic-bar-track {
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .topic-bar-fill.t-1 { background: var(--data-1); }
+    .topic-bar-fill.t-2 { background: var(--data-2); }
+    .topic-bar-fill.t-3 { background: var(--data-3); }
+    .topic-bar-fill.t-4 { background: var(--data-4); }
+
+    .source-footer {
+      text-align: left;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-sm) var(--space-xl) var(--space-sm);
+      font-weight: 600;
+    }
+
+    @container (min-width: 560px) {
+      .options-grid.two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .hero-panel {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-lg);
+      }
+      .hero-sticker-art {
+        display: none;
+      }
+      .results-hero {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+      }
+      .metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .actions-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero & Student Name Input -->
+    <section class="hero-panel" aria-labelledby="quiz-title">
+      <div>
+        <div class="hero-badges">
+          <span class="badge">5 клас</span>
+          <span class="badge badge-secondary">15 запитань</span>
+          <span class="badge badge-sky">Шкала оцінювання: 1–12 балів</span>
+        </div>
+        <h1 class="display" id="quiz-title">Тест: Емоції та <em>саморегуляція</em></h1>
+        <p class="hero-subtitle">
+          Перевір свої знання про емоції, позитивне мислення, способи саморегуляції та доброзичливе ставлення до людей за сторінками 15, 17, 19, 21, 23, 25 та 26 посібника.
+        </p>
+        <div class="name-field-box">
+          <label class="field-label" for="student-name">
+            Прізвище та ім’я учня / учениці <span class="required-mark" aria-hidden="true">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            class="pill-input"
+            placeholder="Наприклад: Коваленко Софія"
+            autocomplete="name"
+            maxlength="80"
+          >
+          <p class="inline-hint" id="name-hint">Введи своє прізвище та ім’я перед початком або перед перевіркою тесту.</p>
+        </div>
+      </div>
+
+      <div class="hero-sticker-art" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="84" height="84" viewBox="0 0 84 84" fill="none">
+          <circle cx="42" cy="42" r="34" fill="var(--primary-container)"/>
+          <circle cx="42" cy="42" r="27" fill="var(--surface-container-low)"/>
+          <circle cx="32" cy="36" r="4" fill="var(--on-surface)"/>
+          <circle cx="52" cy="36" r="4" fill="var(--on-surface)"/>
+          <path d="M30 48C33 54 51 54 54 48" stroke="var(--primary)" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="25" cy="44" r="4" fill="var(--primary-container)"/>
+          <circle cx="59" cy="44" r="4" fill="var(--primary-container)"/>
+          <path d="M68 15L70.5 21L77 21.5L72 25.5L73.5 32L68 28.5L62.5 32L64 25.5L59 21.5L65.5 21L68 15Z" fill="var(--data-4)"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Progress Tracker -->
+    <section class="progress-card" aria-label="Прогрес виконання тесту">
+      <div class="progress-top">
+        <h2 class="progress-title">Твій поступ у тесті</h2>
+        <span class="progress-counter" id="progress-counter">Виконано: 0 із 15</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="q-dots" id="q-dots" aria-label="Швидкий перехід до запитань"></div>
+    </section>
+
+    <!-- 15 Questions Container -->
+    <section class="questions-list" id="questions-list" aria-label="Запитання тесту"></section>
+
+    <!-- Actions & Validation -->
+    <section class="actions-card" aria-label="Перевірка тесту">
+      <div class="submit-alert" id="submit-alert" role="alert" aria-live="polite"></div>
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="check-btn" onclick="checkQuiz()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span>Перевірити тест і дізнатися бал</span>
+        </button>
+        <button type="button" class="btn btn-quiet" id="reset-btn" onclick="resetQuiz(this)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span>Очистити та пройти ще раз</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Results Card -->
+    <section class="results-card" id="results-card" aria-live="polite" aria-label="Підсумковий результат тесту">
+      <div class="results-hero">
+        <div class="grade-medal">
+          <span class="grade-number" id="res-grade">0</span>
+          <span class="grade-scale-label">із 12 балів</span>
+        </div>
+        <div>
+          <p class="results-student" id="res-student">Учень / учениця</p>
+          <h2 class="results-headline" id="res-headline">Підсумок тестування</h2>
+          <p class="results-message" id="res-message"></p>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-tile">
+          <span class="metric-label">Оцінка за 12-бальною шкалою</span>
+          <span class="metric-value accent-pink" id="res-grade-tile">0 / 12</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Правильних відповідей</span>
+          <span class="metric-value accent-grape" id="res-correct-tile">0 із 15</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Успішність виконання</span>
+          <span class="metric-value" id="res-percent-tile">0%</span>
+        </div>
+      </div>
+
+      <div class="topics-breakdown" id="topics-breakdown">
+        <h3 class="topics-heading">Результати за тематичними напрямами</h3>
+        <div id="topics-bars"></div>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-secondary" onclick="downloadResult()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Зберегти результат (.txt)</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      Тест укладено строго за матеріалами сторінок 15, 17, 19, 21, 23, 25 та 26 навчального посібника для 5 класу.
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        topicKey: `emotions`,
+        topicLabel: `Знання про емоції`,
+        sourcePage: `стор. 25`,
+        type: `standard`,
+        prompt: `Що таке емоція за визначенням у посібнику?`,
+        options: [
+          `Постійна риса характеру людини, яка ніколи не змінюється.`,
+          `Реакція на будь-яку ситуацію, що виникає через певні обставини, створює відчуття та зникає, коли обставини змінюються.`,
+          `Фізична вправа для зміцнення м’язів спини та формування правильної постави.`,
+          `Зведення історичних правил поведінки при дворах давніх правителів.`
+        ],
+        correctIndex: 1,
+        explanation: `На сторінці 25 зазначено: «Емоція — це реакція на будь-яку ситуацію. Емоції виникають у відповідь на певні обставини, створюють відповідні відчуття та зникають, коли обставини змінюються».`
+      },
+      {
+        id: 2,
+        topicKey: `emotions`,
+        topicLabel: `Знання про емоції`,
+        sourcePage: `стор. 25`,
+        type: `standard`,
+        prompt: `Скільки базових емоцій людини виокремлюють і як їх найчастіше можна розпізнати під час живого спілкування?`,
+        options: [
+          `Сім базових емоцій; вони виразно проявляються на обличчі через міміку.`,
+          `Лише дві емоції (радість і гнів); вони ніяк не проявляються зовні.`,
+          `Десять базових емоцій; їх можна визначити лише за почерком.`,
+          `Три емоції; вони залежать тільки від пори року.`
+        ],
+        correctIndex: 0,
+        explanation: `У першому завданні на сторінці 25 вивчаються сім базових емоцій людини та основні ознаки їх прояву на обличчі.`
+      },
+      {
+        id: 3,
+        topicKey: `emotions`,
+        topicLabel: `Вкажи емоцію`,
+        sourcePage: `стор. 23`,
+        type: `emotion`,
+        emotionHint: `describe`,
+        prompt: `Вкажи емоцію за описом: «Емоція, що є реакцією на невиправдання власних сподівань або несправедливе ставлення до нас інших осіб».`,
+        options: [
+          `Страх`,
+          `Сором`,
+          `Образа`,
+          `Радість`
+        ],
+        correctIndex: 2,
+        explanation: `За таблицею відповідності на сторінці 23, саме образа виникає як реакція на невиправдані сподівання чи несправедливе ставлення інших людей.`
+      },
+      {
+        id: 4,
+        topicKey: `selfreg`,
+        topicLabel: `Емоційний стан і саморегуляція`,
+        sourcePage: `стор. 23`,
+        type: `standard`,
+        prompt: `Письменник Джо Вітале зазначає, що емоції можуть набувати форми різних тілесних відчуттів. Які сигнали тіла вказують на напружений, дискомфортний емоційний стан і потребу заспокоїтися?`,
+        options: [
+          `Легкість, приємне тепло та приплив бадьорої енергії.`,
+          `Клубок у горлі, скутість, напруження, біль або здавлювання.`,
+          `Рівне дихання та спокійна, доброзичлива усмішка.`,
+          `Приємне розслаблення м’язів після відпочинку.`
+        ],
+        correctIndex: 1,
+        explanation: `На сторінці 23 наведено перелік тілесних відчуттів: тепло й енергія супроводжують позитивний стан, а здавлювання, біль, напруження, скутість, клубок у горлі й заціпеніння сигналізують про емоційний дискомфорт.`
+      },
+      {
+        id: 5,
+        topicKey: `selfreg`,
+        topicLabel: `Емоційний стан і саморегуляція`,
+        sourcePage: `стор. 15`,
+        type: `standard`,
+        prompt: `Яку користь дає вправа саморегуляції «Внутрішня усмішка», коли ти заплющуєш очі й подумки бажаєш своєму тілу добра та радості?`,
+        options: [
+          `Вона дає сигнал розслабитися, знімає надмірну м’язову та енергетичну напруженість і зберігає гармонійний внутрішній стан.`,
+          `Вона допомагає приховати образу та накопичити ще більше злості всередині.`,
+          `Вона змушує людину сутулитися і ставати похмурою.`,
+          `Вона призначена лише для заучування правил безпеки на льоду.`
+        ],
+        correctIndex: 0,
+        explanation: `На сторінці 15 пояснюється, що хвороба й дискомфорт виникають через надмірну енергетичну та м’язову напруженість, а «внутрішня усмішка» дає організму сигнал розслабитися і відновлює гармонію.`
+      },
+      {
+        id: 6,
+        topicKey: `selfreg`,
+        topicLabel: `Емоційний стан і саморегуляція`,
+        sourcePage: `стор. 15`,
+        type: `standard`,
+        prompt: `За системою саморегуляції Мірзакаріма Норбекова тіло й емоції тісно пов’язані. Яка послідовність дій допомагає свідомо створити поставу й міміку переможця та викликати внутрішній стан радості?`,
+        options: [
+          `Похмурий погляд → сутула спина → скарга → поганий настрій.`,
+          `Вольова команда → пряма постава → усмішка → результат (радість і здоров’я).`,
+          `Роздратування → напруження плечей → мовчання → результат.`,
+          `Втома → заціпеніння → байдужість → результат.`
+        ],
+        correctIndex: 1,
+        explanation: `На сторінці 15 подано схему Мірзакаріма Норбекова: «Вольова команда → Пряма постава → Усмішка → Результат» — вона вчить керувати своїм настроєм і самопочуттям.`
+      },
+      {
+        id: 7,
+        topicKey: `emotions`,
+        topicLabel: `Вкажи емоцію`,
+        sourcePage: `стор. 23`,
+        type: `emotion`,
+        emotionHint: `situation`,
+        prompt: `Вкажи емоцію за ситуацією: «Перед складною контрольною роботою Максим очікує на невдачу, відчуває уявну загрозу, а в грудях з’являється холодок». Яку емоцію переживає Максим?`,
+        options: [
+          `Страх`,
+          `Сором`,
+          `Вдячність`,
+          `Енергійна радість`
+        ],
+        correctIndex: 0,
+        explanation: `На сторінці 23 страх визначено як емоцію, яку ми переживаємо в разі реальної чи уявної загрози або коли очікуємо на невдачу в чомусь.`
+      },
+      {
+        id: 8,
+        topicKey: `selfreg`,
+        topicLabel: `Емоційний стан і саморегуляція`,
+        sourcePage: `стор. 15, 25`,
+        type: `standard`,
+        prompt: `Уяви: під час перерви ти починаєш злитися через прикру дрібницю, плечі напружуються, а обличчя хмуриться. Як краще відрегулювати свій емоційний стан?`,
+        options: [
+          `Залишитися із сутулою спиною і похмурим обличчям — тоді злість сама мине швидше.`,
+          `Одразу піддатися пориву люті й сказати другу перше, що спаде на думку.`,
+          `Спинити себе, випрямити спину, розправити плечі, зняти тілесне напруження й налаштуватися на спокійну розмову.`,
+          `Почати звинувачувати однокласників у всіх невдачах дня.`
+        ],
+        correctIndex: 2,
+        explanation: `Поєднання порад зі сторінок 15 і 25: випрямлена постава, розслаблення та свідомий контроль пориву допомагають погасити напругу й уникнути кривди в гніві.`
+      },
+      {
+        id: 9,
+        topicKey: `emotions`,
+        topicLabel: `Вкажи емоцію`,
+        sourcePage: `стор. 23`,
+        type: `emotion`,
+        emotionHint: `situation`,
+        prompt: `Вкажи емоцію за ситуацією: «Софія списала відповідь без дозволу й зрозуміла, що її вчинок суперечить вимогам моралі та принижує власну гідність». Що відчуває дівчинка?`,
+        options: [
+          `Гнів`,
+          `Страх`,
+          `Сором`,
+          `Зацікавленість`
+        ],
+        correctIndex: 2,
+        explanation: `За сторінкою 23, сором — це емоція, що виникає внаслідок учинків, які суперечать вимогам моралі й принижують гідність.`
+      },
+      {
+        id: 10,
+        topicKey: `emotions`,
+        topicLabel: `Вкажи емоцію`,
+        sourcePage: `стор. 23, 25`,
+        type: `emotion`,
+        emotionHint: `describe`,
+        prompt: `Вкажи емоцію, яка суперечить принципам позитивного мислення, вважається найбільш руйнівною та «може з’явитися як незадоволення через найменшу прикрість і перерости в лють або сказ»:`,
+        options: [
+          `Спокій`,
+          `Гнів`,
+          `Подив`,
+          `Доброзичливість`
+        ],
+        correctIndex: 1,
+        explanation: `На сторінці 23 подано це визначення гніву, а на сторінці 25 підкреслено, що саме гнів суперечить позитивному мисленню та є найбільш руйнівною емоцією.`
+      },
+      {
+        id: 11,
+        topicKey: `positive`,
+        topicLabel: `Позитивне мислення`,
+        sourcePage: `стор. 25`,
+        type: `quote`,
+        quoteText: `«Коли розум піддається пориву або гніву й сліпа лють кривдить друга словом або дією, то пізніше ні сльози, ні зітхання не здатні виправити помилки».`,
+        prompt: `Чому навчає цей вислів італійського поета Лудовіко Аріосто?`,
+        options: [
+          `Не варто думати про наслідки слів, сказаних під час сварки.`,
+          `Важливо стримувати пориви гніву, адже завдану сліпою люттю кривду дуже складно виправити.`,
+          `Сльози й зітхання миттєво відновлюють дружбу без жодних вибачень.`,
+          `Справжній друг повинен завжди терпіти грубі слова.`
+        ],
+        correctIndex: 1,
+        explanation: `Вислів Лудовіко Аріосто на сторінці 25 застерігає від неконтрольованої люті, бо необачне слово чи дія в гніві ранять іншу людину.`
+      },
+      {
+        id: 12,
+        topicKey: `positive`,
+        topicLabel: `Позитивне мислення`,
+        sourcePage: `стор. 17`,
+        type: `standard`,
+        prompt: `Окрім промовляння теплих слів, яку просту вправу на сторінці 17 радять виконати, щоб зміцнити налаштування на доброзичливість і позитивне мислення?`,
+        options: [
+          `Заплющити очі, яскраво в кольорах уявити себе в ситуації прояву доброзичливості та «сфотографувати» побачене в пам’яті.`,
+          `Згадати всі прикрі ситуації за місяць і записати їх у зошит.`,
+          `Посперечатися із сусідом по парті, хто краще знає правила етикету.`,
+          `Ні з ким не вітатися протягом усього навчального дня.`
+        ],
+        correctIndex: 0,
+        explanation: `На сторінці 17 пропонується уявити себе доброзичливою людиною в яскравих барвах і подумки зафіксувати цей позитивний образ.`
+      },
+      {
+        id: 13,
+        topicKey: `kindness`,
+        topicLabel: `Доброзичливе ставлення`,
+        sourcePage: `стор. 19`,
+        type: `quote`,
+        quoteText: `«Сильний не той, хто може покласти на лопатки одним поглядом, а той, хто однією усмішкою здатний підняти з колін».`,
+        prompt: `Яку головну думку розкриває цей вислів акторки Жюльєт Бінош?`,
+        options: [
+          `Справжня сила — у суворому, грізному погляді на оточення.`,
+          `Щира усмішка й доброзичливість мають величезну силу підтримки та допомагають людині в скруті.`,
+          `Усміхатися варто лише тоді, коли хочеш когось перемогти.`,
+          `Сильна людина ніколи не показує теплих почуттів.`
+        ],
+        correctIndex: 1,
+        explanation: `На сторінці 19 вислів Жюльєт Бінош нагадує, що щира усмішка підтримує людей і свідчить про внутрішню силу.`
+      },
+      {
+        id: 14,
+        topicKey: `kindness`,
+        topicLabel: `Доброзичливе ставлення`,
+        sourcePage: `стор. 21`,
+        type: `quote`,
+        quoteText: `«Скільки б ти не бачив у житті зла, не можна втрачати доброзичливості до людей». (Алі Апшероні)`,
+        prompt: `Керуючись цією порадою, як варто вчинити двом учням, які зустрілися на вузькому містку чи в тісному шкільному коридорі й заважають одне одному пройти?`,
+        options: [
+          `Вперто стояти на місці й вимагати, щоб інший відійшов першим.`,
+          `Штовхнутися ліктями, щоб швидше встигнути на перерву.`,
+          `Подивитися одне на одного доброзичливо, усміхнутися, привітно домовитися й поступитися дорогою.`,
+          `Розвернутися й назавжди перестати спілкуватися з однокласником.`
+        ],
+        correctIndex: 2,
+        explanation: `На сторінці 21 думка миротворця Алі Апшероні та розбір конфліктної ситуації на вузькому шляху вчать зберігати доброзичливість і вміти поступатися.`
+      },
+      {
+        id: 15,
+        topicKey: `selfreg`,
+        topicLabel: `Саморегуляція і режим дня`,
+        sourcePage: `стор. 25–26`,
+        type: `standard`,
+        prompt: `Чому у 5-му класі для збереження гарного настрою, спокійного емоційного стану та успішного навчання важливо дотримуватися режиму дня?`,
+        options: [
+          `Режим дня допомагає вчасно відпочивати, запобігає втомі й перевтомі та підтримує емоційну рівновагу.`,
+          `Режим дня потрібен лише спортсменам перед змаганнями.`,
+          `Дотримання режиму дня забороняє займатися улюбленим хобі.`,
+          `Режим дня створює зайве напруження й заважає висипатися.`
+        ],
+        correctIndex: 0,
+        explanation: `Наприкінці уроку на сторінці 25 завдання відсилає до матеріалу сторінки 26 про важливість дотримання режиму дня, що допомагає уникнути втоми й зберігати бадьорість.`
+      }
+    ];
+
+    const LETTERS = [`А`, `Б`, `В`, `Г`];
+
+    const TOPIC_META = {
+      selfreg: { label: `Емоційний стан і саморегуляція`, cls: `t-2` },
+      emotions: { label: `Знання та розпізнавання емоцій`, cls: `t-1` },
+      positive: { label: `Позитивне мислення`, cls: `t-3` },
+      kindness: { label: `Доброзичливе ставлення`, cls: `t-4` }
+    };
+
+    const appState = {
+      studentName: ``,
+      answers: {},
+      submitted: false
+    };
+
+    function getEmotionSvg(type) {
+      if (type === `situation`) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`;
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById(`questions-list`);
+      const dotsContainer = document.getElementById(`q-dots`);
+      if (!container || !dotsContainer) return;
+
+      container.innerHTML = ``;
+      dotsContainer.innerHTML = ``;
+
+      QUESTIONS.forEach((q) => {
+        // Dot navigation button
+        const dot = document.createElement(`button`);
+        dot.type = `button`;
+        dot.className = `q-dot`;
+        dot.id = `dot-${q.id}`;
+        dot.textContent = String(q.id);
+        dot.setAttribute(`aria-label`, `Перейти до питання ${q.id}`);
+        dot.onclick = function() { scrollToQuestion(q.id); };
+        dotsContainer.appendChild(dot);
+
+        // Card
+        const card = document.createElement(`article`);
+        card.className = `question-card`;
+        card.id = `q-card-${q.id}`;
+
+        const header = document.createElement(`div`);
+        header.className = `q-header`;
+
+        const metaLeft = document.createElement(`div`);
+        metaLeft.className = `q-meta-left`;
+
+        const numPill = document.createElement(`span`);
+        numPill.className = `q-number-pill`;
+        numPill.textContent = `Питання ${q.id}`;
+        metaLeft.appendChild(numPill);
+
+        const tagPill = document.createElement(`span`);
+        let tagExtra = ``;
+        if (q.topicLabel === `Вкажи емоцію`) tagExtra = ` tag-emotion`;
+        else if (q.topicKey === `selfreg`) tagExtra = ` tag-selfreg`;
+        tagPill.className = `q-tag${tagExtra}`;
+        tagPill.textContent = q.topicLabel;
+        metaLeft.appendChild(tagPill);
+
+        const srcPill = document.createElement(`span`);
+        srcPill.className = `q-source-pill`;
+        srcPill.textContent = q.sourcePage;
+
+        header.appendChild(metaLeft);
+        header.appendChild(srcPill);
+        card.appendChild(header);
+
+        if (q.quoteText) {
+          const quoteEl = document.createElement(`blockquote`);
+          quoteEl.className = `q-quote`;
+          quoteEl.textContent = q.quoteText;
+          card.appendChild(quoteEl);
+        }
+
+        const promptRow = document.createElement(`div`);
+        promptRow.className = `q-prompt-row`;
+
+        if (q.type === `emotion`) {
+          const iconBox = document.createElement(`div`);
+          iconBox.className = `q-sticker-icon`;
+          iconBox.innerHTML = getEmotionSvg(q.emotionHint);
+          promptRow.appendChild(iconBox);
+        }
+
+        const promptEl = document.createElement(`h3`);
+        promptEl.className = `q-text`;
+        promptEl.textContent = q.prompt;
+        promptRow.appendChild(promptEl);
+        card.appendChild(promptRow);
+
+        const optionsGrid = document.createElement(`div`);
+        optionsGrid.className = q.type === `emotion` ? `options-grid two-col` : `options-grid`;
+        optionsGrid.setAttribute(`role`, `radiogroup`);
+        optionsGrid.setAttribute(`aria-label`, `Варіанти відповіді на питання ${q.id}`);
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `option-btn`;
+          btn.id = `q-${q.id}-opt-${idx}`;
+          btn.setAttribute(`role`, `radio`);
+          btn.setAttribute(`aria-checked`, `false`);
+          btn.onclick = function() { selectOption(q.id, idx); };
+
+          const letter = document.createElement(`span`);
+          letter.className = `option-letter`;
+          letter.textContent = LETTERS[idx];
+
+          const txt = document.createElement(`span`);
+          txt.textContent = optText;
+
+          const statusIcon = document.createElement(`span`);
+          statusIcon.className = `option-status-icon`;
+          statusIcon.id = `q-${q.id}-opt-${idx}-icon`;
+
+          btn.appendChild(letter);
+          btn.appendChild(txt);
+          btn.appendChild(statusIcon);
+          optionsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optionsGrid);
+
+        const feedback = document.createElement(`div`);
+        feedback.className = `q-feedback`;
+        feedback.id = `q-feedback-${q.id}`;
+        card.appendChild(feedback);
+
+        container.appendChild(card);
+      });
+    }
+
+    function scrollToQuestion(qId) {
+      const el = document.getElementById(`q-card-${qId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function selectOption(qId, optIdx) {
+      if (appState.submitted) return;
+      appState.answers[qId] = optIdx;
+      const card = document.getElementById(`q-card-${qId}`);
+      if (card) card.classList.remove(`needs-attention`);
+      const alertBox = document.getElementById(`submit-alert`);
+      if (alertBox) alertBox.classList.remove(`visible`);
+      syncUI();
+      saveState();
+    }
+
+    function syncUI() {
+      let answeredCount = 0;
+
+      QUESTIONS.forEach((q) => {
+        const chosen = appState.answers[q.id];
+        const hasAnswer = typeof chosen === `number`;
+        if (hasAnswer) answeredCount += 1;
+
+        const dot = document.getElementById(`dot-${q.id}`);
+        if (dot) {
+          dot.classList.remove(`answered`, `correct`, `wrong`);
+          if (appState.submitted && hasAnswer) {
+            dot.classList.add(chosen === q.correctIndex ? `correct` : `wrong`);
+          } else if (hasAnswer) {
+            dot.classList.add(`answered`);
+          }
+        }
+
+        q.options.forEach((_, idx) => {
+          const btn = document.getElementById(`q-${q.id}-opt-${idx}`);
+          const iconSlot = document.getElementById(`q-${q.id}-opt-${idx}-icon`);
+          if (!btn || !iconSlot) return;
+
+          const isSelected = chosen === idx;
+          btn.classList.remove(`selected`, `is-correct`, `is-wrong`);
+          btn.setAttribute(`aria-checked`, isSelected ? `true` : `false`);
+          btn.disabled = appState.submitted;
+          iconSlot.innerHTML = ``;
+
+          if (!appState.submitted) {
+            if (isSelected) btn.classList.add(`selected`);
+          } else {
+            if (idx === q.correctIndex) {
+              btn.classList.add(`is-correct`);
+              iconSlot.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+            } else if (isSelected && idx !== q.correctIndex) {
+              btn.classList.add(`is-wrong`);
+              iconSlot.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+            }
+          }
+        });
+
+        const feedback = document.getElementById(`q-feedback-${q.id}`);
+        if (feedback) {
+          if (appState.submitted && hasAnswer) {
+            const isOk = chosen === q.correctIndex;
+            feedback.className = `q-feedback visible ${isOk ? `ok` : `bad`}`;
+            feedback.innerHTML = `
+              <span class="q-feedback-title">${isOk ? `Правильно!` : `Зверни увагу (правильний варіант — ${LETTERS[q.correctIndex]})`}</span>
+              <span>${q.explanation}</span>
+            `;
+          } else {
+            feedback.className = `q-feedback`;
+            feedback.innerHTML = ``;
+          }
+        }
+      });
+
+      const counterEl = document.getElementById(`progress-counter`);
+      if (counterEl) {
+        counterEl.textContent = `Виконано: ${answeredCount} із ${QUESTIONS.length}`;
+      }
+
+      const fillEl = document.getElementById(`progress-fill`);
+      const barWrap = document.getElementById(`progress-bar-wrap`);
+      if (fillEl && barWrap) {
+        const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+        fillEl.style.width = `${pct}%`;
+        barWrap.setAttribute(`aria-valuenow`, String(answeredCount));
+      }
+
+      const checkBtn = document.getElementById(`check-btn`);
+      if (checkBtn) {
+        checkBtn.disabled = appState.submitted;
+        checkBtn.style.opacity = appState.submitted ? `0.65` : `1`;
+      }
+    }
+
+    function computeScoreData() {
+      let correctCount = 0;
+      const byTopic = {
+        selfreg: { correct: 0, total: 0 },
+        emotions: { correct: 0, total: 0 },
+        positive: { correct: 0, total: 0 },
+        kindness: { correct: 0, total: 0 }
+      };
+
+      QUESTIONS.forEach((q) => {
+        if (byTopic[q.topicKey]) byTopic[q.topicKey].total += 1;
+        if (appState.answers[q.id] === q.correctIndex) {
+          correctCount += 1;
+          if (byTopic[q.topicKey]) byTopic[q.topicKey].correct += 1;
+        }
+      });
+
+      const grade12 = Math.round((correctCount / QUESTIONS.length) * 12);
+      const percent = Math.round((correctCount / QUESTIONS.length) * 100);
+      return { correctCount, grade12, percent, byTopic };
+    }
+
+    function renderResults() {
+      const card = document.getElementById(`results-card`);
+      if (!card) return;
+
+      if (!appState.submitted) {
+        card.classList.remove(`visible`);
+        return;
+      }
+
+      const { correctCount, grade12, percent, byTopic } = computeScoreData();
+
+      const gradeEl = document.getElementById(`res-grade`);
+      const gradeTileEl = document.getElementById(`res-grade-tile`);
+      const correctTileEl = document.getElementById(`res-correct-tile`);
+      const percentTileEl = document.getElementById(`res-percent-tile`);
+      const studentEl = document.getElementById(`res-student`);
+      const headlineEl = document.getElementById(`res-headline`);
+      const messageEl = document.getElementById(`res-message`);
+      const barsEl = document.getElementById(`topics-bars`);
+
+      if (gradeEl) gradeEl.textContent = String(grade12);
+      if (gradeTileEl) gradeTileEl.textContent = `${grade12} / 12`;
+      if (correctTileEl) correctTileEl.textContent = `${correctCount} із ${QUESTIONS.length}`;
+      if (percentTileEl) percentTileEl.textContent = `${percent}%`;
+      if (studentEl) studentEl.textContent = appState.studentName || `Учень / учениця 5 класу`;
+
+      let headline = `Гарна спроба!`;
+      let message = `Прочитай пояснення до кожного завдання, щоб краще запам’ятати способи саморегуляції та назви емоцій, і спробуй ще раз!`;
+
+      if (grade12 >= 10) {
+        headline = `Блискучий результат!`;
+        message = `Ти чудово розпізнаєш емоції, знаєш прийоми саморегуляції та вмієш мислити позитивно й доброзичливо!`;
+      } else if (grade12 >= 7) {
+        headline = `Добрий результат!`;
+        message = `Ти добре орієнтуєшся в темі! Переглянь пояснення під тими завданнями, де виникли сумніви, щоб досягти 12 балів.`;
+      } else if (grade12 >= 4) {
+        headline = `Впевнений крок уперед!`;
+        message = `Частина відповідей була правильною. Зверни увагу на підказки до запитань про емоції та саморегуляцію й потренуйся знову.`;
+      }
+
+      if (headlineEl) headlineEl.textContent = headline;
+      if (messageEl) messageEl.textContent = message;
+
+      if (barsEl) {
+        barsEl.innerHTML = ``;
+        Object.keys(TOPIC_META).forEach((key) => {
+          const meta = TOPIC_META[key];
+          const stat = byTopic[key];
+          if (!stat || stat.total === 0) return;
+          const pct = Math.round((stat.correct / stat.total) * 100);
+
+          const row = document.createElement(`div`);
+          row.className = `topic-bar-row`;
+
+          const topMeta = document.createElement(`div`);
+          topMeta.className = `topic-bar-meta`;
+          topMeta.innerHTML = `<span>${meta.label}</span><span>${stat.correct} із ${stat.total} (${pct}%)</span>`;
+
+          const track = document.createElement(`div`);
+          track.className = `topic-bar-track`;
+
+          const fill = document.createElement(`div`);
+          fill.className = `topic-bar-fill ${meta.cls}`;
+          fill.style.width = `${pct}%`;
+
+          track.appendChild(fill);
+          row.appendChild(topMeta);
+          row.appendChild(track);
+          barsEl.appendChild(row);
+        });
+      }
+
+      card.classList.add(`visible`);
+    }
+
+    function checkQuiz() {
+      const nameInput = document.getElementById(`student-name`);
+      const nameHint = document.getElementById(`name-hint`);
+      const alertBox = document.getElementById(`submit-alert`);
+      if (!nameInput || !nameHint || !alertBox) return;
+
+      const trimmedName = nameInput.value.trim();
+      appState.studentName = trimmedName;
+
+      const missingIds = [];
+      QUESTIONS.forEach((q) => {
+        const card = document.getElementById(`q-card-${q.id}`);
+        if (typeof appState.answers[q.id] !== `number`) {
+          missingIds.push(q.id);
+          if (card) card.classList.add(`needs-attention`);
+        } else if (card) {
+          card.classList.remove(`needs-attention`);
+        }
+      });
+
+      const issues = [];
+      if (!trimmedName) {
+        nameInput.classList.add(`is-error`);
+        nameHint.classList.add(`is-error`);
+        nameHint.textContent = `Будь ласка, впиши своє прізвище та ім’я перед перевіркою.`;
+        issues.push(`Вкажи «Прізвище та ім’я учня / учениці» у верхньому полі.`);
+      } else {
+        nameInput.classList.remove(`is-error`);
+        nameHint.classList.remove(`is-error`);
+        nameHint.textContent = `Чудово! Дані збережено для підсумкового результату.`;
+      }
+
+      if (missingIds.length > 0) {
+        issues.push(`Дай відповідь на всі 15 запитань (залишилося: ${missingIds.length}).`);
+      }
+
+      if (issues.length > 0) {
+        alertBox.innerHTML = `<div>${issues.join(`<br>`)}</div>`;
+        if (missingIds.length > 0) {
+          const chipsWrap = document.createElement(`div`);
+          chipsWrap.className = `missing-chips`;
+          missingIds.forEach((id) => {
+            const chip = document.createElement(`button`);
+            chip.type = `button`;
+            chip.className = `missing-chip`;
+            chip.textContent = `Питання ${id}`;
+            chip.onclick = function() { scrollToQuestion(id); };
+            chipsWrap.appendChild(chip);
+          });
+          alertBox.appendChild(chipsWrap);
+        }
+        alertBox.classList.add(`visible`);
+        if (!trimmedName) {
+          nameInput.scrollIntoView({ behavior: `smooth`, block: `center` });
+          nameInput.focus();
+        } else if (missingIds.length > 0) {
+          scrollToQuestion(missingIds[0]);
+        }
+        return;
+      }
+
+      alertBox.classList.remove(`visible`);
+      appState.submitted = true;
+      syncUI();
+      renderResults();
+      saveState();
+
+      const resultsCard = document.getElementById(`results-card`);
+      if (resultsCard) {
+        resultsCard.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Натисни ще раз для очищення`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            const s = btn.querySelector(`span`);
+            if (s) s.textContent = `Очистити та пройти ще раз`;
+          }
+        }, 3500);
+        return;
+      }
+
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Очистити та пройти ще раз`;
+      }
+
+      appState.answers = {};
+      appState.submitted = false;
+
+      const alertBox = document.getElementById(`submit-alert`);
+      if (alertBox) alertBox.classList.remove(`visible`);
+
+      QUESTIONS.forEach((q) => {
+        const card = document.getElementById(`q-card-${q.id}`);
+        if (card) card.classList.remove(`needs-attention`);
+      });
+
+      syncUI();
+      renderResults();
+      saveState();
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function downloadResult() {
+      if (!appState.submitted) return;
+      const { correctCount, grade12, percent, byTopic } = computeScoreData();
+      const lines = [
+        `РЕЗУЛЬТАТ ІНТЕРАКТИВНОГО ТЕСТУ (5 КЛАС)`,
+        `Тема: Емоції, саморегуляція, позитивне мислення та доброзичливе ставлення`,
+        `Джерело: посібник, с. 15, 17, 19, 21, 23, 25, 26`,
+        `--------------------------------------------------`,
+        `Прізвище та ім’я учня / учениці: ${appState.studentName}`,
+        `Оцінка за 12-бальною шкалою: ${grade12} із 12`,
+        `Правильних відповідей: ${correctCount} із ${QUESTIONS.length} (${percent}%)`,
+        ``,
+        `Результати за напрямами:`
+      ];
+
+      Object.keys(TOPIC_META).forEach((key) => {
+        const meta = TOPIC_META[key];
+        const stat = byTopic[key];
+        if (stat && stat.total > 0) {
+          lines.push(`- ${meta.label}: ${stat.correct} із ${stat.total}`);
+        }
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `rezultat_testu_5_klas.txt`
+        });
+      }
+    }
+
+    async function saveState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          studentName: appState.studentName,
+          answers: appState.answers,
+          submitted: appState.submitted
+        });
+      } catch (err) {
+        // Ignore transient state errors
+      }
+    }
+
+    async function initApp() {
+      renderQuestions();
+
+      const nameInput = document.getElementById(`student-name`);
+      const nameHint = document.getElementById(`name-hint`);
+
+      if (nameInput) {
+        nameInput.addEventListener(`input`, function() {
+          appState.studentName = nameInput.value.trim();
+          nameInput.classList.remove(`is-error`);
+          if (nameHint) {
+            nameHint.classList.remove(`is-error`);
+            nameHint.textContent = appState.studentName
+              ? `Дані заповнено: ${appState.studentName}`
+              : `Введи своє прізвище та ім’я перед початком або перед перевіркою тесту.`;
+          }
+          saveState();
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.studentName === `string`) {
+              appState.studentName = saved.studentName;
+              if (nameInput) nameInput.value = saved.studentName;
+            }
+            if (saved.answers && typeof saved.answers === `object`) {
+              appState.answers = saved.answers;
+            }
+            if (typeof saved.submitted === `boolean`) {
+              appState.submitted = saved.submitted;
+            }
+          }
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+
+      syncUI();
+      renderResults();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
